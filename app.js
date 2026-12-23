@@ -274,7 +274,6 @@ async function preencherTela(cliente, saldo) {
   if (delPtsEl) delPtsEl.textContent = pts.toLocaleString('pt-BR') + ' pontos';
   // Carregar dados em paralelo (regras, stats, extrato, rede)
   atualizarLinkConvite();
-  verificar5k(pts);
   gerarQRCode(cliente.codigo);
   atualizarStatusResgate(pts);
   preencherPerfil(cliente);
@@ -747,34 +746,6 @@ function compartilharWhats(){
   const url = getLinkConvite();
   const msg = encodeURIComponent('Oi! Entrei no Clube Prime do Empório Família Rodrigues e você também pode! Use meu link para se cadastrar e ganhar pontos: ' + url);
   window.open('https://wa.me/?text=' + msg, '_blank');
-}
-
-function compartilharCupom(){
-  const regras = getRegrasCliente();
-  const msg = `Meu cupom do Clube Prime: *PRIME100* — R$${regras.valorCupom} de desconto em compras acima de R$${regras.compraMinima} no Empório Família Rodrigues! 🥩 Válido por ${regras.validadeCupom} dias.`;
-  if(navigator.share) navigator.share({title:'Cupom Clube Prime', text:msg});
-  else navigator.clipboard.writeText(msg).then(()=>alert('Cupom copiado!'));
-}
-
-// Verificar se atingiu 5.000 pontos e mostrar alerta
-function verificar5k(saldo) {
-  const regras = getRegrasCliente();
-  const ja_viu = localStorage.getItem('5k-alerta-' + clienteCodigo);
-  if(saldo >= regras.metaPontos && !ja_viu) {
-    // Atualizar modal com regras dinâmicas
-    const titleEl = document.getElementById('modal-5k-title');
-    const textEl = document.getElementById('modal-5k-text');
-    const codeEl = document.getElementById('cupom-code');
-    const descEl = document.getElementById('cupom-valor-desc');
-    if (titleEl) titleEl.textContent = `Você chegou aos ${regras.metaPontos.toLocaleString('pt-BR')} pontos!`;
-    if (textEl) textEl.innerHTML = `Parabéns! Você acumulou <strong style="color:var(--gold)">${escapeHTML(String(regras.metaPontos.toLocaleString('pt-BR')))} pontos Prime</strong>.<br>Troque por um cupom de desconto!<br><br><span style="font-size:10px;color:var(--gray)">⏰ Válido por ${escapeHTML(String(regras.validadeCupom))} dias · Compras acima de R$${escapeHTML(String(regras.compraMinima))}</span>`; // SANITIZED
-    if (codeEl) codeEl.textContent = 'PRIME' + regras.valorCupom;
-    if (descEl) descEl.textContent = `R$ ${regras.valorCupom} de desconto · compras acima de R$${regras.compraMinima}`;
-    setTimeout(()=>{
-      document.getElementById('mo-5k').classList.add('open');
-      localStorage.setItem('5k-alerta-' + clienteCodigo, '1');
-    }, 1500);
-  }
 }
 
 // Atualizar link de convite na tela

@@ -61,7 +61,10 @@ Commit + push publica no GitHub Pages em 1-3 min.
 condicional (default `false`). Deploy normal troca assets SEM tocar em localStorage —
 ninguém é deslogado. Só ligar em incidente de privacidade (e voltar pra false depois).
 
-Versão atual (2026-12-23): `APP_VERSION = v14-2026-06-12` / `CACHE_NAME = clube-prime-v35`.
+Versão atual (2026-12-23): `APP_VERSION = v14-2026-06-12` / `CACHE_NAME = clube-prime-v36`.
+v36: removida a janela legada do cupom PRIME100 (R$ 100) aos 5.000 pontos
+(`verificar5k`/`compartilharCupom`/`#mo-5k`): contradizia o fluxo real, que é
+liberação do dono → escolha entre 5% e Caça-Carne. Sem purge.
 v35: a loja só trabalha com retirada (confirmado pelo dono). Removida a opção
 "Entrega" do pedido (`p_tipo_entrega` agora é sempre `retirada`) e das páginas
 locais/gerador; endereço e telefone no schema LocalBusiness. Mudou dado da loja?
