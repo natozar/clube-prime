@@ -19,7 +19,7 @@ const FOTOS = {
   'acougue-ribeirao-preto':         { file: 'racas-angus-hero.jpg',                         alt: 'Carne bovina premium Angus — Empório Família Rodrigues, Ribeirão Preto' },
   'comprar-picanha-ribeirao-preto': { file: 'churrasco-picanha-perfeita-hero.jpg',          alt: 'Picanha premium na grelha — Empório Família Rodrigues, Ribeirão Preto' },
   'carne-para-churrasco-ribeirao-preto': { file: 'churrasco-tradicao-churrasco-familia-hero.jpg', alt: 'Churrasco em família com cortes premium — Ribeirão Preto' },
-  'delivery-carne-ribeirao-preto':  { file: 'churrasco-fraldinha-na-brasa-hero.jpg',        alt: 'Cortes frescos para churrasco — delivery em Ribeirão Preto' },
+  'delivery-carne-ribeirao-preto':  { file: 'churrasco-fraldinha-na-brasa-hero.jpg',        alt: 'Cortes para churrasco — encomende e retire em Ribeirão Preto' },
 };
 
 for (const artigo of LOCAL_COMERCIAL) {

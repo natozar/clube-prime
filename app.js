@@ -1592,7 +1592,6 @@ let cardapioCategorias = [];
 let cardapioProdutos = [];
 let pedidoAtual = {}; // { produtoId: { qty, obs } }
 let filtroTagAtual = 'todos';
-let tipoEntregaAtual = 'entrega';
 let favoritosCliente = [];
 // Rehidrata favoritos de SecureStorage (async; fica vazio ate resolver)
 (async function(){
@@ -1707,12 +1706,6 @@ function atualizarCarrinhoBar() {
   else { bar.style.display = 'none'; }
 }
 
-function setTipoEntrega(tipo, btn) {
-  tipoEntregaAtual = tipo;
-  document.querySelectorAll('.tipo-entrega').forEach(b => { b.classList.remove('active'); b.classList.remove('bg'); b.classList.add('bo'); });
-  btn.classList.add('active'); btn.classList.add('bg'); btn.classList.remove('bo');
-}
-
 async function abrirPedido() {
   if (!clienteId) { alert('Faça login para enviar pedidos!'); return; }
   // Verificar perfil completo — usa SecureStorage (dados ficam em cs_* apos migrate)
@@ -1786,7 +1779,7 @@ async function enviarPedidoWhatsApp() {
   if (!ids.length) { alert('Adicione itens ao pedido!'); return; }
   const data = document.getElementById('pedido-data').value;
   const horario = document.getElementById('pedido-horario').value;
-  if (!data) { alert('Selecione a data de entrega!'); return; }
+  if (!data) { alert('Selecione a data de retirada!'); return; }
   if (!horario) { alert('Selecione o horário!'); return; }
 
   const dados = JSON.parse(await SecureStorage.get('clube_cliente_dados') || '{}');
@@ -1810,7 +1803,7 @@ async function enviarPedidoWhatsApp() {
         p_observacao_geral: obsGeral,
         p_data_entrega: data,
         p_horario_entrega: horario,
-        p_tipo_entrega: tipoEntregaAtual
+        p_tipo_entrega: 'retirada'
       })
     });
   } catch(e) { console.warn('Erro ao salvar pedido no Supabase:', e); }
@@ -1834,8 +1827,8 @@ async function enviarPedidoWhatsApp() {
     if (item.obs) msg += `  ↳ Obs: ${item.obs}\n`;
   });
   if (obsGeral) msg += `\n📝 Obs geral: ${obsGeral}\n`;
-  msg += `\n📅 ${tipoEntregaAtual === 'entrega' ? 'Entrega' : 'Retirada'}: ${data.split('-').reverse().join('/')} às ${horario}`;
-  msg += `\n🚚 Tipo: ${tipoEntregaAtual === 'entrega' ? 'Entrega' : 'Retirada na loja'}`;
+  msg += `\n📅 Retirada: ${data.split('-').reverse().join('/')} às ${horario}`;
+  msg += `\n🏪 Tipo: Retirada na loja`;
 
   const url = 'https://wa.me/551632360028?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');

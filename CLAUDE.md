@@ -61,7 +61,11 @@ Commit + push publica no GitHub Pages em 1-3 min.
 condicional (default `false`). Deploy normal troca assets SEM tocar em localStorage —
 ninguém é deslogado. Só ligar em incidente de privacidade (e voltar pra false depois).
 
-Versão atual (2026-07-25): `APP_VERSION = v14-2026-06-12` / `CACHE_NAME = clube-prime-v34`.
+Versão atual (2026-12-23): `APP_VERSION = v14-2026-06-12` / `CACHE_NAME = clube-prime-v35`.
+v35: a loja só trabalha com retirada (confirmado pelo dono). Removida a opção
+"Entrega" do pedido (`p_tipo_entrega` agora é sempre `retirada`) e das páginas
+locais/gerador; endereço e telefone no schema LocalBusiness. Mudou dado da loja?
+Atualizar juntos `llms.txt`, `index.html` e `seo/scripts/artigos-locais.js`. Sem purge.
 v34: o dono nunca recebia o aviso "Fulano bateu 5.000 pontos". Duas causas.
 (1) `admin.js` só fazia `OneSignal.User.addTag('role','admin')`, nunca `login()` —
 o dispositivo do admin não tinha `external_id`, então o push do job (que mira

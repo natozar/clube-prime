@@ -26,9 +26,8 @@
 <link rel="canonical" href="https://carnesrodrigues.com.br">
 
 <!-- Dados estruturados do negócio local (SEO local / pacote do Google).
-     TODO dono: preencher telephone, streetAddress, postalCode, geo (latitude/
-     longitude), openingHours e sameAs (Instagram/Facebook) reais para
-     elegibilidade total a rich results e ao pacote local. -->
+     TODO dono: preencher geo (latitude/longitude), openingHours (faltam os
+     dias da semana) e sameAs para elegibilidade total ao pacote local. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,9 +39,12 @@
   "image": "https://carnesrodrigues.com.br/og-default.png",
   "description": "Empório de carnes nobres em Ribeirão Preto: cortes premium Angus, Hereford e cruzamentos selecionados da Alta Mogiana. Pedidos pelo WhatsApp e programa de fidelidade Clube Prime.",
   "priceRange": "$$",
+  "telephone": "+55 16 3236-0028",
   "areaServed": { "@type": "City", "name": "Ribeirão Preto" },
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Av. Heráclito Fontoura Sobral Pinto, 301, Condomínio Guaporé I",
+    "postalCode": "14022-090",
     "addressLocality": "Ribeirão Preto",
     "addressRegion": "SP",
     "addressCountry": "BR"
@@ -419,11 +421,11 @@
     </div>
     <!-- DATA E HORA -->
     <div style="display:flex;gap:8px">
-      <div class="fl" style="flex:1"><label class="flabel">Data de entrega</label><input class="fi" type="date" id="pedido-data" style="font-size:12px"></div>
+      <div class="fl" style="flex:1"><label class="flabel">Data de retirada</label><input class="fi" type="date" id="pedido-data" style="font-size:12px"></div>
       <div class="fl" style="flex:1"><label class="flabel">Horário</label>
         <select class="fsel" id="pedido-horario" style="width:100%;font-size:12px">
           <option value="">Selecione...</option>
-          <option value="08:00–10:00">08:00–10:00</option>
+          <option value="08:30–10:00">08:30–10:00</option>
           <option value="10:00–12:00">10:00–12:00</option>
           <option value="12:00–14:00">12:00–14:00</option>
           <option value="14:00–16:00">14:00–16:00</option>
@@ -431,13 +433,10 @@
         </select>
       </div>
     </div>
-    <!-- TIPO DE ENTREGA -->
+    <!-- RETIRADA (a loja não faz entrega) -->
     <div class="fl">
-      <label class="flabel">Tipo</label>
-      <div style="display:flex;gap:8px">
-        <button class="btn bg tipo-entrega active" id="tipo-entrega" data-action="setTipoEntrega" data-arg="entrega" style="flex:1;font-size:12px">🚚 Entrega</button>
-        <button class="btn bo tipo-entrega" id="tipo-retirada" data-action="setTipoEntrega" data-arg="retirada" style="flex:1;font-size:12px">🏪 Retirada</button>
-      </div>
+      <label class="flabel">Retirada na loja</label>
+      <div style="font-size:12px;color:var(--gray)">🏪 Av. Heráclito Fontoura Sobral Pinto, 301, Condomínio Guaporé I</div>
     </div>
     <!-- AÇÕES -->
     <div class="md-actions" style="margin-top:14px;flex-direction:column;gap:8px">
